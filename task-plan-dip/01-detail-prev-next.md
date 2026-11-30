@@ -15,7 +15,15 @@
 - GI: collapse ด้วย `APPLICATIONNUMBER` → 1 การ์ด = 1 หน้ารายละเอียด · การ์ดแบบกลุ่ม (`GeoGroupedCard`) เปิดหน้าเองด้วย `$router.push` จึงผูก `@click="registerNavigation()"` ไว้ที่ตัวการ์ด
 - ความหลากหลายทางชีวภาพ: หน้าผลลัพธ์ `watch(route.fullPath, syncFromUrl)` ทำงานแม้ถูกซ่อน → ถ้าไม่กัน กดถัดไปข้ามหน้าแล้วมันจะค้นกลับหน้าเดิม · แก้ให้ `syncFromUrl` ทำงานเฉพาะตอนอยู่หน้าผลลัพธ์ และ `onActivated` แค่แก้ `page` ใน URL ถ้าต่างกันแค่เลขหน้า
 - เทสต์ที่ต้องปรับ: `CopyrightDetailPage.spec.ts` (เพิ่ม pinia) · `BiodiversityResultPage.rerun.spec.ts` (route mock ใส่ `name`)
-| ค้นหารวม | ⏳ |
+| ค้นหารวม | ✅ ทำแล้ว 2026-11-30 — รอทดสอบบนเว็บ (ข้ามแถวเครื่องหมายการค้า เพราะเปิดระบบภายนอก) |
+
+หมายเหตุรอบที่ 4 (ค้นหารวม):
+- `utils/universalDetailPath.ts` — path ของการ์ดค้นหารวมย้ายมารวมที่เดียว การ์ด (`UniversalResultCard`) กับรายการของปุ่มใช้ตัวเดียวกัน
+- การ์ด emit `open-detail` ก่อนเปิดหน้ารายละเอียด → หน้าผลลัพธ์ลงทะเบียนรายการ `domain: 'universal'`
+- `DetailPrevNext`: เข้าจากค้นหารวม (`from=universal`) ใช้เฉพาะรายการ universal; เข้าจากหน้าหมวดใช้เฉพาะรายการหมวดนั้น · ข้ามหน้าผลลัพธ์ที่ไม่มีแถวเปิดได้ (สูงสุด 5 หน้า)
+- `UniversalResultPage`: route watcher ทำงานเฉพาะตอนอยู่ `/search` · `syncQuery()` ไม่พาออกจากหน้ารายละเอียด · กลับมาแล้วแก้ `page` ใน URL (`pageMovedWhileHidden` + `onActivated`)
+- แท็บ "ทั้งหมด" ข้ามหน้าเกินรายการที่ 10,000 ไม่ได้จนกว่า IT จะปรับ `optimized_search_1_ept_2`
+- ข้ามเครื่องหมายการค้าไปรายการ IP ถัดไป: หน้าค้นหารวมมี `peekPage(page)` — ดูหน้าอื่นด้วย request เดียวกับที่หน้าใช้ (ขนาดหน้า/API path เดียวกัน ลำดับจึงตรง) แต่ไม่ log และไม่เปลี่ยนหน้าบนจอ · `DetailPrevNext` ดูล่วงหน้าทีละ 5 หน้าพร้อมกัน สูงสุด 100 หน้า แล้วค่อยย้ายหน้าผลลัพธ์ครั้งเดียว · หาไม่เจอ → ปุ่มทิศนั้นเป็นสีเทา ปุ่มไม่หาย
 
 ไฟล์ของรอบที่ 1 (ใช้ซ้ำกับหมวดถัดไปได้):
 - ใหม่ `src/stores/resultNavigation.ts` · `src/components/detail/DetailPrevNext.vue` · `src/__tests__/components/detail/DetailPrevNext.spec.ts`
