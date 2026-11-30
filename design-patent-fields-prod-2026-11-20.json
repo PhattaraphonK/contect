@@ -1,0 +1,401 @@
+{
+  "domain": "สิทธิบัตรการออกแบบผลิตภัณฑ์",
+  "index": "optimized_search_1_ept_2",
+  "source_index": "ept2_raw",
+  "environment": "production",
+  "checked_on": "2026-11-20",
+  "total_docs": {
+    "ept2_raw": 91054,
+    "optimized_search_1_ept_2": 91054
+  },
+  "method": "field names collected from 4,000 sampled docs (2,000 from each end of the index); counts are exists queries over the whole index; no values were read",
+  "notes": [
+    "label_th from context/DIP-IP-fields-16-11-69.xlsx; label_th_guessed = meaning guessed from the field name, confirm with the data team or BA",
+    "optimized_search_1_ept_2 counts can be lower than ept2_raw for long text (e.g. addresses): keyword fields use ignore_above 256, so long values are not indexed on the base field (inferred from the envdev mapping)",
+    "es_type_envdev comes from envdev/elastic/index.json, not from the prod mapping"
+  ],
+  "fields": [
+    {
+      "field": "ABROAD_APP_NO",
+      "label_th": "เลขที่คำขอครั้งแรก Priority App Number",
+      "docs_with_value": {
+        "ept2_raw": 23785,
+        "optimized_search_1_ept_2": 23785
+      },
+      "es_type_envdev": "text + .keyword: keyword"
+    },
+    {
+      "field": "ABROAD_COUNTRY",
+      "label_th": "ประเทศที่ยื่นคำขอครั้งแรก Priority App Country",
+      "docs_with_value": {
+        "ept2_raw": 23041,
+        "optimized_search_1_ept_2": 23041
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "APPDESCRIPTION",
+      "label_th": "คำพรรณนาแบบผลิตภัณฑ์",
+      "docs_with_value": {
+        "ept2_raw": 8595,
+        "optimized_search_1_ept_2": 7627
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "APP_RIGHT",
+      "label_th": "ข้อถือสิทธิ",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 88080,
+        "optimized_search_1_ept_2": 88080
+      }
+    },
+    {
+      "field": "CREATEON",
+      "label_th": "วันที่สร้างข้อมูล",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 91054,
+        "optimized_search_1_ept_2": 91054
+      },
+      "es_type_envdev": "text + .keyword: keyword"
+    },
+    {
+      "field": "DOC",
+      "label_th": "เอกสาร",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 2966,
+        "optimized_search_1_ept_2": 2966
+      },
+      "es_type_envdev": "text + .keyword: keyword"
+    },
+    {
+      "field": "EXPRIE_DATE",
+      "label_th": "วันหมดอายุ",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 91054,
+        "optimized_search_1_ept_2": 91054
+      },
+      "es_type_envdev": "text + .keyword: keyword"
+    },
+    {
+      "field": "IMAGEPAGE",
+      "label_th": "หน้ารูปภาพ",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 38439,
+        "optimized_search_1_ept_2": 38439
+      },
+      "es_type_envdev": "text + .keyword: keyword"
+    },
+    {
+      "field": "LATEST_STATUS",
+      "label_th": "สถานะคำขอ",
+      "docs_with_value": {
+        "ept2_raw": 91054,
+        "optimized_search_1_ept_2": 91054
+      }
+    },
+    {
+      "field": "NATIONALITY_NAME_TH",
+      "label_th": "สัญชาติผู้ขอ",
+      "docs_with_value": {
+        "ept2_raw": 91041,
+        "optimized_search_1_ept_2": 91041
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "PATENTDATE",
+      "label_th": "วันที่ออกสิทธิบัตร",
+      "docs_with_value": {
+        "ept2_raw": 68158,
+        "optimized_search_1_ept_2": 68158
+      },
+      "es_type_envdev": "date [dd-MM-yyyy]"
+    },
+    {
+      "field": "PATENTNO",
+      "label_th": "เลขที่สิทธิบัตร",
+      "docs_with_value": {
+        "ept2_raw": 68188,
+        "optimized_search_1_ept_2": 68188
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "PATENT_DESC",
+      "label_th": "ข้อถือสิทธิ",
+      "docs_with_value": {
+        "ept2_raw": 88080,
+        "optimized_search_1_ept_2": 87611
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "PATENT_NAME",
+      "label_th": "ชื่อการออกแบบผลิตภัณฑ์",
+      "docs_with_value": {
+        "ept2_raw": 91052,
+        "optimized_search_1_ept_2": 91052
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "PAT_TYPE_CHAR",
+      "label_th": "ประเภทสิทธิบัตร",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 91054,
+        "optimized_search_1_ept_2": 91054
+      },
+      "es_type_envdev": "text + .keyword: keyword"
+    },
+    {
+      "field": "PCTNO",
+      "label_th": "เลขที่ PCT",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 606,
+        "optimized_search_1_ept_2": 606
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "PER21_ADDRESS",
+      "label_th": "ที่อยู่ตัวแทน",
+      "docs_with_value": {
+        "ept2_raw": 48310,
+        "optimized_search_1_ept_2": 26366
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "PER21_NATION_NAME",
+      "label_th": "สัญชาติตัวแทน",
+      "docs_with_value": {
+        "ept2_raw": 48141,
+        "optimized_search_1_ept_2": 48141
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "PER2_ADDRESS",
+      "label_th": "ที่อยู่ผู้ออกแบบผลิตภัณฑ์",
+      "docs_with_value": {
+        "ept2_raw": 91021,
+        "optimized_search_1_ept_2": 83380
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "PER2_FULLNAME",
+      "label_th": "ชื่อผู้ออกแบบผลิตภัณฑ์",
+      "docs_with_value": {
+        "ept2_raw": 91021,
+        "optimized_search_1_ept_2": 90808
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "PER2_NATION_NAME",
+      "label_th": "สัญชาติผู้ออกแบบผลิตภัณฑ์",
+      "docs_with_value": {
+        "ept2_raw": 90904,
+        "optimized_search_1_ept_2": 90854
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "PER3_FULLNAME",
+      "label_th": "ชื่อตัวแทน",
+      "docs_with_value": {
+        "ept2_raw": 48290,
+        "optimized_search_1_ept_2": 48290
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "PER_FULLADDRESS",
+      "label_th": "ที่อยู่ผู้ขอ",
+      "docs_with_value": {
+        "ept2_raw": 91043,
+        "optimized_search_1_ept_2": 90955
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "PER_FULLNAME",
+      "label_th": "ชื่อผู้ขอ",
+      "docs_with_value": {
+        "ept2_raw": 91041,
+        "optimized_search_1_ept_2": 91034
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "PKID",
+      "label_th": "รหัสอ้างอิงของรายการ",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 91054,
+        "optimized_search_1_ept_2": 91054
+      },
+      "es_type_envdev": "text + .keyword: keyword"
+    },
+    {
+      "field": "PUBLICDATE",
+      "label_th": "วันที่ประกาศ",
+      "docs_with_value": {
+        "ept2_raw": 91054,
+        "optimized_search_1_ept_2": 91054
+      },
+      "es_type_envdev": "date [dd-MM-yyyy]"
+    },
+    {
+      "field": "PUBLICNO",
+      "label_th": "เลขที่ประกาศ",
+      "docs_with_value": {
+        "ept2_raw": 91054,
+        "optimized_search_1_ept_2": 91054
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "RECEIVE_DATE",
+      "label_th": "วันที่ยื่นคำขอ",
+      "docs_with_value": {
+        "ept2_raw": 91054,
+        "optimized_search_1_ept_2": 91054
+      },
+      "es_type_envdev": "date [dd-MM-yyyy]"
+    },
+    {
+      "field": "REQUEST_DOC",
+      "label_th": "เอกสารคำขอ",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 37026,
+        "optimized_search_1_ept_2": 37026
+      },
+      "es_type_envdev": "text + .keyword: keyword"
+    },
+    {
+      "field": "REQUISTION",
+      "label_th": "เลขที่คำขอ",
+      "docs_with_value": {
+        "ept2_raw": 91054,
+        "optimized_search_1_ept_2": 91054
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "REQUISTION_NUMBER",
+      "label_th": "เลขที่คำขอ",
+      "docs_with_value": {
+        "ept2_raw": 91054,
+        "optimized_search_1_ept_2": 91054
+      },
+      "es_type_envdev": "long"
+    },
+    {
+      "field": "SUBDATE",
+      "label_th": "วันที่ยื่นคำขอครั้งแรก Priority App Date",
+      "docs_with_value": {
+        "ept2_raw": 23866,
+        "optimized_search_1_ept_2": 23866
+      },
+      "es_type_envdev": "text + .keyword: keyword"
+    }
+  ],
+  "used_by_web_but_not_on_prod": [
+    {
+      "field": "CLASSGROUP",
+      "label_th": "กลุ่มรหัส",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 0,
+        "optimized_search_1_ept_2": 0
+      },
+      "es_type_envdev": "long"
+    },
+    {
+      "field": "IPC",
+      "label_th": "รหัส IPC (เก็บรหัส Locarno / IDC)",
+      "docs_with_value": {
+        "ept2_raw": 0,
+        "optimized_search_1_ept_2": 0
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "IPC_DESC",
+      "label_th": "คำอธิบายรหัส IPC",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 0,
+        "optimized_search_1_ept_2": 0
+      }
+    },
+    {
+      "field": "LABELS",
+      "label_th": "ป้ายกำกับ",
+      "docs_with_value": {
+        "ept2_raw": 0,
+        "optimized_search_1_ept_2": 0
+      }
+    },
+    {
+      "field": "PRIOR_COUNTRY",
+      "label_th": "ประเทศที่ยื่นคำขอครั้งแรก",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 0,
+        "optimized_search_1_ept_2": 0
+      },
+      "es_type_envdev": "date [dd-MM-yyyy]"
+    },
+    {
+      "field": "PRIOR_DATE",
+      "label_th": "วันที่ยื่นคำขอครั้งแรก",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 0,
+        "optimized_search_1_ept_2": 0
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    },
+    {
+      "field": "TAG",
+      "label_th": "ป้ายกำกับ (รหัส)",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 0,
+        "optimized_search_1_ept_2": 0
+      },
+      "es_type_envdev": "long"
+    },
+    {
+      "field": "TAGS_NAME",
+      "label_th": "ป้ายกำกับ",
+      "label_th_guessed": true,
+      "docs_with_value": {
+        "ept2_raw": 0,
+        "optimized_search_1_ept_2": 0
+      },
+      "es_type_envdev": "text + .keyword: keyword"
+    },
+    {
+      "field": "TAG_DESC",
+      "label_th": "ป้ายกำกับ",
+      "docs_with_value": {
+        "ept2_raw": 0,
+        "optimized_search_1_ept_2": 0
+      },
+      "es_type_envdev": "keyword + .text: text (trigram)"
+    }
+  ]
+}

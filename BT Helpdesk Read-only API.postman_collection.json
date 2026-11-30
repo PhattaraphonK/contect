@@ -1,0 +1,357 @@
+{
+  "info": {
+    "_postman_id": "454f59ad-539d-4eb3-8888-938785e5b5a6",
+    "name": "BT Helpdesk Read-only API",
+    "description": "Read-only API of module bt_helpdesk_api (Odoo 12). Set the collection variables base_url, db and token (or select the BT Helpdesk environment). The token is sent as a Bearer token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54103006"
+  },
+  "item": [
+    {
+      "name": "Cases - open and in process",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test('Has items array and total', function () {",
+              "    pm.expect(body.items).to.be.an('array');",
+              "    pm.expect(body.total).to.be.a('number');",
+              "});",
+              "pm.test('Limit is respected', function () { pm.expect(body.items.length).to.be.at.most(100); });",
+              "if (body.items.length) { pm.collectionVariables.set('case_id', body.items[0].id); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/bt_helpdesk/api/v1/cases?db={{db}}&status=open,process&limit=100&offset=0",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "bt_helpdesk",
+            "api",
+            "v1",
+            "cases"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            },
+            {
+              "key": "status",
+              "value": "open,process",
+              "description": "open,process,finish,closed,cancel (comma separated)"
+            },
+            {
+              "key": "limit",
+              "value": "100",
+              "description": "1-200"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cases - filter by project and date range",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Has items array', function () { pm.expect(pm.response.json().items).to.be.an('array'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/bt_helpdesk/api/v1/cases?db={{db}}&service_code=PROJECT_CODE&date_from=2026-01-01&date_to=2026-12-31&limit=50",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "bt_helpdesk",
+            "api",
+            "v1",
+            "cases"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            },
+            {
+              "key": "service_code",
+              "value": "PROJECT_CODE",
+              "description": "Replace with a real service_code from the Services request"
+            },
+            {
+              "key": "date_from",
+              "value": "2026-01-01",
+              "description": "UTC, YYYY-MM-DD or YYYY-MM-DD HH:MM:SS"
+            },
+            {
+              "key": "date_to",
+              "value": "2026-12-31"
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cases - updated since",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/bt_helpdesk/api/v1/cases?db={{db}}&updated_since=2026-11-01 00:00:00&limit=200",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "bt_helpdesk",
+            "api",
+            "v1",
+            "cases"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            },
+            {
+              "key": "updated_since",
+              "value": "2026-11-01 00:00:00",
+              "description": "UTC"
+            },
+            {
+              "key": "limit",
+              "value": "200"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Case - by id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Has id and SLA flag key', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property('id');",
+              "    pm.expect(body).to.have.property('priority_late_flag');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/bt_helpdesk/api/v1/cases/{{case_id}}?db={{db}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "bt_helpdesk",
+            "api",
+            "v1",
+            "cases",
+            "{{case_id}}"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            }
+          ]
+        },
+        "description": "Run 'Cases - open and in process' first, it stores the first id in the case_id variable."
+      },
+      "response": []
+    },
+    {
+      "name": "Services and sub services",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Has items array', function () { pm.expect(pm.response.json().items).to.be.an('array'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/bt_helpdesk/api/v1/services?db={{db}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "bt_helpdesk",
+            "api",
+            "v1",
+            "services"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Priorities (SLA durations)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Has items array', function () { pm.expect(pm.response.json().items).to.be.an('array'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/bt_helpdesk/api/v1/priorities?db={{db}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "bt_helpdesk",
+            "api",
+            "v1",
+            "priorities"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teams",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Has items array', function () { pm.expect(pm.response.json().items).to.be.an('array'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/bt_helpdesk/api/v1/teams?db={{db}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "bt_helpdesk",
+            "api",
+            "v1",
+            "teams"
+          ],
+          "query": [
+            {
+              "key": "db",
+              "value": "{{db}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://bt.dev.demotoday.net/"
+    },
+    {
+      "key": "db",
+      "value": "bt-helpdesk"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "case_id",
+      "value": ""
+    }
+  ]
+}

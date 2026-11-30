@@ -1,0 +1,23 @@
+ID,Action,Owner,DueDate,Priority,Status,Notes
+1,เพิ่มฟิลด์พิกัด (lat/lng/radius/is_office) ในฟอร์มโครงการ,Day (เดย์),2026-10-21,High,Done,เสร็จแล้วใน m_projects และหน้าจอ project-details-form
+2,ดึงเวลาเริ่ม-เลิกงาน (work_start_time/work_end_time) จาก TOR อัตโนมัติ,Day (เดย์),2026-10-21,High,Done,Parse จาก sla.serviceHours ใน TOR Import
+3,ปรับ Trigger m_projects ไม่ sync โครงการที่เป็น is_office=1 ไป TodayTask,Day (เดย์),2026-10-21,Medium,Done,ปรับ trg_m_projects_ai และ trg_m_projects_au
+4,เตรียมโครงสร้างฐานข้อมูล project_staff และ notify_status สำหรับเชื่อมต่อ,Day (เดย์),2026-10-27,High,Done,รัน migration add-staff-notify และเพิ่ม fallback
+5,เชื่อมต่อระบบ Check-in ใหม่ให้ดึงไซต์งานจาก m_projects,Four (โฟร์),TBD,High,Open,ดึง Master ไซต์งานจาก Project Register
+6,พัฒนาระบบ Geofencing (Default 100m) และบังคับกรอกเหตุผลเมื่ออยู่นอกรัศมี,Four (โฟร์),TBD,High,Open,รองรับกรณีไปทำงานแทนผู้อื่น
+7,ทำ Report/MCP Dashboard สรุปคนเช็คอินนอกไซต์/นอกรัศมี/มาสาย,Four (โฟร์),TBD,Medium,Open,ส่งสรุปให้พี่อู๋ตรวจสอบ
+8,ทำระบบแจ้งเตือนพื้นที่จัดเก็บข้อมูล (Disk Space Alert),Four (โฟร์),TBD,Low,Open,ป้องกันระบบเช็คอินขัดข้อง
+9,ประสานงานระบบการลากับฝ่าย HR (พี่ปุ๋ย),Four (โฟร์),TBD,Medium,Open,โครงสร้างเวลาพักและลาครึ่งวัน
+10,เลือกน้อง 3-4 คน มาตรวจสอบและอัปเดตชื่อพนักงานในระบบให้ตรงกับ HR,Bow (โบว์),2026-11-04,High,Open,กรอบเวลา 2 สัปดาห์
+11,รวบรวม TOR โครงการปัจจุบันมาแปลง JSON และ Import เข้า Project Register,Bow (โบว์),2026-11-04,Medium,Open,ใช้ระบบแปลง JSON ของเดย์
+12,เพิ่มรายชื่อพนักงานประจำไซต์ในแท็บ พนักงานประจำโครงการ,Bow (โบว์),2026-11-04,Medium,Open,กรอกรายชื่อผ่านหน้าเว็บ
+13,ตั้งกลุ่มประสานงานและทดสอบระบบร่วมกัน (Day + Four + Bow),Day / Four / Bow,ต่อเนื่อง,Medium,Open,คุยรายละเอียดทางเทคนิคและรายงานกลับกลุ่มใหญ่
+14,เพิ่มฟิลด์ is_onsite_required และระบบ auto-detect จาก TOR,Day (เดย์),2026-10-27,High,Done,ตรวจจับจากหมวด onsite และ staff ใน TOR แล้วเขียนลง m_projects พร้อม Checkbox ในหน้าเว็บ
+15,ปรับ start date / duration ของแผนย้ายคลาวด์ (เวอร์ชัน 120 วัน) แล้วส่งแพม,เบสท์,2026-11-11,High,Open,MOM_20261111_Adhoc กำหนด 15:00
+16,"ส่งเอกสาร 3 ฉบับถึงลูกค้า: แผนงาน, หนังสือขอเข้าสำรวจและขอข้อมูล, หนังสือยืนยันการให้บริการคลาวด์",แพม,2026-11-12,High,Open,MOM_20261111_Adhoc
+17,ประสานลูกค้าเรื่องเก็บ requirement 2 ทีม (TM / เปราะบาง) พร้อมกันวันเดียว,แพม,TBD,Medium,Open,MOM_20261111_Adhoc
+18,เตรียมรายการ table / ER ของ 2 ระบบ และยืนยันว่า clean ข้อมูลครบแล้ว,พี่เค,2026-11-12,High,Open,MOM_20261111_Adhoc ใช้ AI gen ได้ / ประชุมภายใน
+19,ยืนยันข้อมูลการพึ่งพาระหว่างระบบที่เบสท์สรุปไว้,บอย + เบียร์,2026-11-12,High,Open,MOM_20261111_Adhoc ประชุมภายใน
+20,"คุยกับเบียร์เรื่องแนวทางย้ายข้อมูลและ ES/OpenSearch, ดึงทีมไอเดียเข้ามา, ทำแผน action ภายใน (~90 วัน + checkpoint)",กรณ์,TBD,High,Open,MOM_20261111_Adhoc
+21,เขียนประเด็นความเสี่ยง ES → OpenSearch เชิงเทคนิค (ช่วยกรณ์),บอย,2026-11-13,High,Open,MOM_20261111_Adhoc ก่อนรายงานวันศุกร์
+22,ประชุมกับลูกค้าเรื่องข้อมูล,"ทีม Data เปราะบาง (พี่เค, Midnight)",2026-11-13,Medium,Open,MOM_20261111_Adhoc
