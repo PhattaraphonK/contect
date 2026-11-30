@@ -10,7 +10,7 @@
   },
   "method": "field names collected from 4,000 sampled docs (2,000 from each end of the index); counts are exists queries over the whole index; no values were read",
   "notes": [
-    "label_th from context/DIP-IP-fields-16-11-69.xlsx; label_th_guessed = meaning guessed from the field name, confirm with the data team or BA",
+    "label_th from context/reference-dip/DIP-IP-fields-16-11-69.xlsx; label_th_guessed = meaning guessed from the field name, confirm with the data team or BA",
     "optimized_search_1_ept_2 counts can be lower than ept2_raw for long text (e.g. addresses): keyword fields use ignore_above 256, so long values are not indexed on the base field (inferred from the envdev mapping)",
     "es_type_envdev comes from envdev/elastic/index.json, not from the prod mapping"
   ],

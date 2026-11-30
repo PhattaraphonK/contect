@@ -104,7 +104,7 @@ Dashboard ── /api ──────▶│  (phase 2)                       
 ### 2.1 BT Helpdesk Read-only API (ได้จากทีม Odoo 2026-11-17)
 
 - Odoo 12 · โมดูล `bt_helpdesk_api` · **production** `https://bt.dev.demotoday.net/` · db `bt-helpdesk` · Bearer token
-- ที่มา: `context/BT Helpdesk Read-only API.postman_collection.json` (ไม่มีตัวอย่าง response และยังไม่ได้ token)
+- ที่มา: `context/helpdesk-mcp/BT Helpdesk Read-only API.postman_collection.json` (ไม่มีตัวอย่าง response และยังไม่ได้ token)
 
 | Endpoint | Query | ใช้กับ |
 |---|---|---|
